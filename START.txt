@@ -1,0 +1,18 @@
+LIVING WORLDS   •   Kostenloser Player mit Aurora   /   Free player with Aurora
+
+DEUTSCH
+ZIP vollständig entpacken. Keine Zahlung, kein Konto. Die Programme sind unsigniert. Sicherheitsfunktionen eingeschaltet lassen. Wird eine Datei blockiert, vorerst beim Standbild bleiben.
+
+Windows 11 x64   /   1.2.3
+„Living Worlds.exe“ und den Ordner Demo zusammen lassen. EXE öffnen, Aurora auswählen, Laptop und Hauptmonitor wählen, „Als Hintergrund starten“ anklicken. Netzbetrieb verwenden. Die automatische Akkupause ist ab Werk aktiv. Für gekaufte Motive alle Windows-Teilarchive eines Motivs in denselben Ordner entpacken. „Motiv importieren“ wählen und die Windows-Datei mit der Endung .lworld öffnen. Beim ersten Mal ist auch „Öffnen mit“ möglich. Der portable Player registriert sich nicht automatisch. „Zurücksetzen“ beendet das Wallpaper. Vor dem Löschen den Player im Infobereich beenden. Importierte Kopien liegen in %LOCALAPPDATA%\LivingWorlds\Collection02\Motive.
+
+Linux x64   /   1.2.0   /   Wayland
+Über die Softwareverwaltung nur das passende Paket öffnen. Zorin OS 18.2 Core mit GNOME 46 nutzt die DEB, openSUSE Tumbleweed mit Plasma 6 die RPM. Systempakete können Internet und Adminrechte benötigen. GNOME-Erweiterungen müssen zugelassen sein. Plasma benötigt OpenGL und Qt Multimedia mit VP9. Nach der Installation ab- und anmelden. Living Worlds im App-Menü öffnen und Aurora ausprobieren. Die Linux-.lworld-Datei eines Motivs entpacken und doppelklicken oder mit Living Worlds öffnen. Vor dem Deinstallieren „Vorherigen Hintergrund wiederherstellen“ wählen. Importierte Dateien verbleiben standardmäßig in ~/.local/share/livingworlds/Motive.
+
+Dual benötigt zwei gleich große, gleich skalierte 16:9-Anzeigen direkt nebeneinander und oben bündig. HQ Dual benötigt einen passenden Decoder für 5120 × 1440. Bei Problemen ECO oder Laptop wählen. Aurora nutzt im HQ-Profil 30 fps, die Kaufmotive 20 fps. Vollbildpause hängt vom Desktop ab.
+
+ENGLISH
+Extract the complete ZIP. The interface is German. The builds are unsigned. Keep security features enabled. Try Aurora before buying artwork.
+Windows 11 x64 requires Explorer and Media Foundation with H.264. Keep Demo next to Living Worlds.exe. Plug in, open the player, select Aurora, Laptop and Hauptmonitor, then Als Hintergrund starten. Battery pause is enabled by default. Extract every Windows part of one scene together, select Motiv importieren and open its Windows .lworld file. Use Zurücksetzen to stop and exit via the tray before removal.
+Linux x64 on Wayland requires the DEB for Zorin OS 18.2 Core with GNOME 46 and enabled extensions or the RPM for openSUSE Tumbleweed with Plasma 6, Qt Multimedia, VP9 and OpenGL. Use your software manager. Dependencies may require administrator privileges and internet access. Log out and back in. Launch Living Worlds, try Aurora or open the extracted Linux .lworld file. Restore via Vorherigen Hintergrund wiederherstellen before uninstalling. Imported copies remain in the paths above.
+Dual needs two matching top-aligned 16:9 monitors side by side at the same scale. HQ Dual requires 5120 × 1440 decoding. Select Laptop or ECO if necessary. Automatic pause depends on the desktop.

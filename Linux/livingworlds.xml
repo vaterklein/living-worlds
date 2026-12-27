@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+<mime-type type="application/x-livingworlds"><comment>Living Worlds wallpaper</comment><comment xml:lang="de">Living Worlds Motiv</comment><glob pattern="*.lworld"/><magic priority="68"><match type="string" value="LWLINX02" offset="0"/></magic></mime-type>
+</mime-info>

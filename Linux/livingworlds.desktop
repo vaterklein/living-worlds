@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Living Worlds
+Comment=Animierte Desktop-Hintergründe
+Exec=/usr/bin/python3 /usr/share/livingworlds/player.py %f
+Icon=livingworlds
+MimeType=application/x-livingworlds;
+Categories=Graphics;
+Terminal=false
+StartupNotify=false
