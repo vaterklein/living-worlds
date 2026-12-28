@@ -27,4 +27,4 @@ cp NOTICE-rpm "$PWD/rpmfiles/usr/share/livingworlds/NOTICE"
 cp -r vendor/plasma/* "$PWD/rpmfiles/usr/share/plasma/wallpapers/flo.livingworlds.plasma6/"
 chmod -R a+rX "$PWD/rpmfiles"
 rpmbuild -bb --define "_topdir $PWD/rpmbuild" --define "_src $PWD/rpmfiles" --define "__os_install_post %{nil}" --define "_build_id_links none" livingworlds.spec
-cp rpmbuild/RPMS/noarch/livingworlds-*.rpm ../LW-openSUSE-Plasma6.rpm
+cp rpmbuild/RPMS/noarch/livingworlds-1.3.0-5.noarch.rpm ../LW-openSUSE-Plasma6.rpm

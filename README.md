@@ -4,7 +4,7 @@ Animierte Desktop-Hintergründe für einen oder zwei Monitore. Der kostenlose Op
 
 ![Aurora – kostenlose Demo](Demo/Cover.jpg)
 
-## 1.3.0 RC2 · Kollektionen 02 und 03
+## 1.3.0 RC2 · Plasma RPM 1.3.0-5 · Kollektionen 02 und 03
 
 **Öffentliche Testversion / Public test build.** Die vollständige Desktop-Prüfung steht noch aus. Bitte die Demo vor dem Einsatz ausprobieren. Alle Pakete sind unsigniert. Sicherheitsfunktionen eingeschaltet lassen.
 
@@ -16,7 +16,11 @@ Animierte Desktop-Hintergründe für einen oder zwei Monitore. Der kostenlose Op
 
 [Anleitung / Instructions](START.txt) · [SHA-256](SHA256.txt) · [Quellcode / Source](https://github.com/vaterklein/living-worlds/archive/refs/heads/main.zip) · [Bisherige Releases](https://github.com/vaterklein/living-worlds/releases)
 
-Version 1.3.0 ergänzt die neuen Motivkataloge. Das Plasma-Paket 1.3.0-2 unterscheidet beim Einzelmonitor zwischen Vollbild auf dem aktiven Bildschirm und auf dem Nachbarbildschirm. Version 1.2.x kann Kollektion 03 nicht importieren.
+**Plasma 6** · Bei verzögerten D-Bus-Antworten fragt der Player den Zustand der Bildschirme erneut ab. Ein Motivwechsel wird nicht blind wiederholt. Beim Zurücksetzen prüft der Player den vorherigen Bildpfad. Wenn Plasma nicht antwortet, die ursprüngliche Aktivität und Monitoranordnung wiederherstellen und nach dem vollständigen Desktopstart erneut zurücksetzen.
+
+**Plasma 6** · The player retries read-only queries after delayed D-Bus replies. If a change times out, it checks the applied state before reporting success. Restore checks the original image path. If Plasma is unavailable, return to the original activity and monitor layout, wait for the desktop to load, then retry Restore.
+
+Version 1.3.0 ergänzt die neuen Motivkataloge. Das Plasma-Paket 1.3.0-5 unterscheidet beim Einzelmonitor zwischen Vollbild auf dem aktiven Bildschirm und auf dem Nachbarbildschirm. Version 1.2.x kann Kollektion 03 nicht importieren.
 
 **English** · Select your platform above. These unsigned test builds include Aurora. Extract the Windows ZIP completely or install the matching Linux package and sign out and back in. Read START.txt before importing a scene. Desktop validation is ongoing.
 

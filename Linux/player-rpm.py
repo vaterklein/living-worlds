@@ -51,8 +51,25 @@ def dialog(kind,msg,items=None):
     else:raise RuntimeError('Zenity oder KDialog fehlt.')
     r=run(cmd,False,None)
     return r.stdout.strip() if items else r.returncode==0
-def apply_plasma_script(js):
-    r=run(["gdbus","call","--session","--dest","org.kde.plasmashell","--object-path","/PlasmaShell","--method","org.kde.PlasmaShell.evaluateScript",json.dumps(js,ensure_ascii=False)],timeout=30)
+class PlasmaTimeout(RuntimeError):
+    pass
+
+def apply_plasma_script(js, *, query=False):
+    # Only read operations are safe to retry. A timed-out write may still commit.
+    for wait in ((8,20,45) if query else (45,)):
+        try:
+            r=run(["gdbus","call","--session","--timeout",str(wait),"--dest","org.kde.plasmashell",
+                   "--object-path","/PlasmaShell","--method","org.kde.PlasmaShell.evaluateScript",
+                   json.dumps(js,ensure_ascii=False)],check=False,timeout=wait+5)
+            if r.returncode==0:break
+            detail=r.stderr or r.stdout
+            if not any(k in detail.lower() for k in ('timeout','timed out','zeitüberschreitung','noreply','serviceunknown','namehasnoowner')):
+                raise RuntimeError(detail[:320])
+        except sp.TimeoutExpired:
+            pass
+        if query:time.sleep(1)
+    else:
+        raise PlasmaTimeout('Plasma antwortet nicht. Die Sicherung bleibt erhalten. Nach dem Start von Plasma erneut prüfen.')
     try:return ast.literal_eval(r.stdout.strip())[0]
     except (ValueError,SyntaxError,IndexError,TypeError):
         raise RuntimeError("Plasma-Skriptantwort nicht lesbar: "+r.stdout[:300])
@@ -64,19 +81,30 @@ def monitors():
       var cfg={}, keys=d.configKeys;
       for(var j=0;j<keys.length;j++)cfg[keys[j]]=d.readConfig(keys[j]);
       out.push({id:d.id,plugin:p,config:cfg,rect:screenGeometry(i)});
-    }print(JSON.stringify(out));""")
+    }print(JSON.stringify(out));""",query=True)
     return json.loads(result.strip())
 def changes(entries):
     if not entries:return
     code="""var a="""+json.dumps(entries,ensure_ascii=True)+""";
     for (var i=0;i<a.length;i++){
       var e=a[i],d=desktopById(e.id); if(!d)throw new Error('Desktop missing');
-      d.wallpaperPlugin=e.plugin;d.currentConfigGroup=['Wallpaper',e.plugin,'General'];
+      d.currentConfigGroup=['Wallpaper',e.plugin,'General'];
       var cfg=e.config;
       for(var k in cfg)if(Object.prototype.hasOwnProperty.call(cfg,k))d.writeConfig(k,cfg[k]);
+      // Initialize a newly created WallpaperItem from the final values.
+      if(d.wallpaperPlugin!==e.plugin)d.wallpaperPlugin=e.plugin;
       d.reloadConfig();
     }print('LW_OK');"""
-    if 'LW_OK' not in apply_plasma_script(code):raise RuntimeError('Plasma hat die Änderung nicht bestätigt.')
+    try:
+        if 'LW_OK' not in apply_plasma_script(code):
+            raise PlasmaTimeout('Plasma hat die Änderung nicht bestätigt.')
+    except PlasmaTimeout:
+        # Never submit the write again. Confirm the whole requested state by ID.
+        current={e['id']:e for e in monitors()}
+        for entry in entries:
+            observed=current.get(entry['id'])
+            if not observed or entry['plugin']!=observed['plugin']:raise
+            if any(k not in observed['config'] or observed['config'][k]!=v for k,v in entry['config'].items()):raise
 def pick(items,dual):
     if not items:raise RuntimeError('Kein Desktop gefunden.')
     if not dual:return items[:1]
@@ -89,9 +117,9 @@ def save(p,v):
     tmp=p.with_suffix('.tmp')
     tmp.write_text(json.dumps(v));tmp.replace(p)
 def original(e):
-    cfg=dict(e['config']);default=P('/usr/share/wallpapers/default.png')
-    if e['plugin']=='org.kde.image' and not cfg.get('Image') and default.is_file():cfg['Image']=default.as_uri()
-    return dict(id=e['id'],plugin=e['plugin'],config=cfg)
+    # No Image key means Plasma chooses its own default. Do not hard-code
+    # a distro-specific path or touch the other wallpaper's settings.
+    return dict(id=e['id'],plugin=e['plugin'],config=dict(e['config']))
 def gnome_enabled(on):
     for k in (['disabled-extensions','enabled-extensions'] if on else ['enabled-extensions']):
         s=run(['gsettings','get','org.gnome.shell',k]).stdout.strip()
@@ -107,10 +135,16 @@ def restore():
     now={e['id']:e for e in monitors()}
     if not all(e['id'] in now for e in old):raise RuntimeError('Vorherige Bildschirme wieder anschließen und ursprüngliche Aktivität öffnen.')
     todo=[original(e) for e in old if now[e['id']]['plugin']==PLUGIN]
-    changes([dict(id=e['id'],plugin=PLUGIN,config={'StopRequested':True}) for e in todo])
-    time.sleep(.6);changes(todo);time.sleep(.6)
-    check={e['id']:e['plugin'] for e in monitors()}
-    if any(check.get(e['id'])!=e['plugin'] for e in todo):raise RuntimeError('Wiederherstellung nicht bestätigt.')
+    # Component.onDestruction stops playback. A persistent stop flag can
+    # disable the next instance when Plasma constructs it before reload.
+    changes(todo);time.sleep(.6)
+    check={e['id']:e for e in monitors()}
+    for e in old:
+        item=check.get(e['id'])
+        if not item or item['plugin']!=e['plugin']:
+            raise RuntimeError('Wiederherstellung nicht bestätigt. Die Sicherung bleibt erhalten.')
+        if e['plugin']=='org.kde.image' and item['config'].get('Image')!=e['config'].get('Image'):
+            raise RuntimeError('Bildpfad wurde nicht wiederhergestellt. Die Sicherung bleibt erhalten.')
     backup.unlink()
 def apply(d,q,dual):
     if q not in ('Laptop','ECO','HQ'):raise ValueError('Profil unbekannt.')
@@ -133,7 +167,7 @@ def apply(d,q,dual):
         save(backup,list(prior.values()))
         changes([dict(id=e['id'],plugin=PLUGIN,config=dict(VideoPath=video.as_uri(),StillPath=(d/'Cover.jpg').as_uri(),Panel=i+1 if dual else 0,StopRequested=False)) for i,e in enumerate(targets)])
         state={e['id']:e for e in monitors()}
-        if not all(state[j]['plugin']==PLUGIN for j in ids):raise RuntimeError('Plasma hat das Motiv nicht bestätigt. Bitte zurücksetzen.')
+        if not all(j in state and state[j]['plugin']==PLUGIN and state[j]['config'].get('VideoPath')==video.as_uri() for j in ids):raise RuntimeError('Plasma hat das Motiv nicht bestätigt. Bitte zurücksetzen.')
     else:
         if run(['gsettings','get','org.gnome.shell','disable-user-extensions']).stdout.strip()=='true':raise RuntimeError('GNOME-Benutzererweiterungen sind deaktiviert.')
         gnome_enabled(False)

@@ -1,4 +1,4 @@
-Living Worlds 1.3.0 RC2 • Öffentlicher Test / Public preview • Plasma RPM 1.3.0-2 • Desktop-Tests offen / Desktop validation pending
+Living Worlds 1.3.0 RC2 • Öffentlicher Test / Public preview • Plasma RPM 1.3.0-5 • Desktop-Tests offen / Desktop validation pending
 
 LIVING WORLDS   •   Kostenloser Player mit Aurora   /   Free player with Aurora
 

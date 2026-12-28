@@ -1,6 +1,6 @@
 Name: livingworlds
 Version: 1.3.0
-Release: 2
+Release: 5
 Summary: Local wallpaper player for Plasma 6
 License: GPL-2.0-or-later
 BuildArch: noarch
