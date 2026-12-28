@@ -1,12 +1,14 @@
+Living Worlds 1.3.0 RC2 • Öffentlicher Test / Public preview • Plasma RPM 1.3.0-2 • Desktop-Tests offen / Desktop validation pending
+
 LIVING WORLDS   •   Kostenloser Player mit Aurora   /   Free player with Aurora
 
 DEUTSCH
 ZIP vollständig entpacken. Keine Zahlung, kein Konto. Die Programme sind unsigniert. Sicherheitsfunktionen eingeschaltet lassen. Wird eine Datei blockiert, vorerst beim Standbild bleiben.
 
-Windows 11 x64   /   1.2.3
+Windows 11 x64   /   1.3.0
 „Living Worlds.exe“ und den Ordner Demo zusammen lassen. EXE öffnen, Aurora auswählen, Laptop und Hauptmonitor wählen, „Als Hintergrund starten“ anklicken. Netzbetrieb verwenden. Die automatische Akkupause ist ab Werk aktiv. Für gekaufte Motive alle Windows-Teilarchive eines Motivs in denselben Ordner entpacken. „Motiv importieren“ wählen und die Windows-Datei mit der Endung .lworld öffnen. Beim ersten Mal ist auch „Öffnen mit“ möglich. Der portable Player registriert sich nicht automatisch. „Zurücksetzen“ beendet das Wallpaper. Vor dem Löschen den Player im Infobereich beenden. Importierte Kopien liegen in %LOCALAPPDATA%\LivingWorlds\Collection02\Motive.
 
-Linux x64   /   1.2.0   /   Wayland
+Linux x64   /   1.3.0   /   Wayland
 Über die Softwareverwaltung nur das passende Paket öffnen. Zorin OS 18.2 Core mit GNOME 46 nutzt die DEB, openSUSE Tumbleweed mit Plasma 6 die RPM. Systempakete können Internet und Adminrechte benötigen. GNOME-Erweiterungen müssen zugelassen sein. Plasma benötigt OpenGL und Qt Multimedia mit VP9. Nach der Installation ab- und anmelden. Living Worlds im App-Menü öffnen und Aurora ausprobieren. Die Linux-.lworld-Datei eines Motivs entpacken und doppelklicken oder mit Living Worlds öffnen. Vor dem Deinstallieren „Vorherigen Hintergrund wiederherstellen“ wählen. Importierte Dateien verbleiben standardmäßig in ~/.local/share/livingworlds/Motive.
 
 Dual benötigt zwei gleich große, gleich skalierte 16:9-Anzeigen direkt nebeneinander und oben bündig. HQ Dual benötigt einen passenden Decoder für 5120 × 1440. Bei Problemen ECO oder Laptop wählen. Aurora nutzt im HQ-Profil 30 fps, die Kaufmotive 20 fps. Vollbildpause hängt vom Desktop ab.

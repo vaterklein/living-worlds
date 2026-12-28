@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import QtQuick
+import QtQuick.Window
 import QtMultimedia
 import org.kde.plasma.plasmoid
 import org.kde.taskmanager 0.1 as TaskManager
@@ -8,6 +9,8 @@ WallpaperItem {
     id: root
     anchors.fill: parent
     clip: true
+    readonly property int monitorX: Screen.virtualX
+    readonly property int monitorY: Screen.virtualY
     property int panel: configuration.Panel
     property int framesSeen: 0
     property bool covered: false
@@ -42,9 +45,13 @@ WallpaperItem {
             const idx=tasks.index(i,0);
             if (!tasks.data(idx,roles.IsWindow) || tasks.data(idx,roles.IsMinimized)) continue;
             if (tasks.data(idx,roles.IsMaximized) || tasks.data(idx,roles.IsFullScreen)) {
-                if(!root.panel) {c=true;break;}
                 const rect=tasks.data(idx,roles.ScreenGeometry);
-                if(rect && rect.width>0)zones.add(rect.x);
+                if(!rect || rect.width<=0 || rect.height<=0)continue;
+                if(!root.panel) {
+                    if(rect.x===root.monitorX && rect.y===root.monitorY){c=true;break;}
+                    continue;
+                }
+                zones.add(rect.x);
                 if(zones.size>=2){c=true;break;}
             }
         }

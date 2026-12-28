@@ -35,7 +35,7 @@ using CreateFn=decltype(&MFPCreateMediaPlayer);
 CreateFn createPlayer;
 void paint(){if(ui)InvalidateRect(ui,nullptr,FALSE);}
 void show(){ShowWindow(ui,SW_RESTORE);ShowWindow(ui,SW_SHOW);SetForegroundWindow(ui);paint();}
-void info(wstring s){status=s;if(ui)SetWindowTextW(ui,(L"Living Worlds 1.2.3   |   "+status).c_str());paint();}
+void info(wstring s){status=s;if(ui)SetWindowTextW(ui,(L"Living Worlds 1.3.0   |   "+status).c_str());paint();}
 bool exists(const wstring &f){auto a=GetFileAttributesW(f.c_str());return a!=INVALID_FILE_ATTRIBUTES&&!(a&FILE_ATTRIBUTE_DIRECTORY);}
 wstring demo;
 void scan(){
@@ -372,7 +372,7 @@ int WINAPI wWinMain(HINSTANCE hi,HINSTANCE,LPWSTR,int){
  DWORD style=WS_OVERLAPPED|WS_CAPTION|WS_SYSMENU|WS_MINIMIZEBOX;
  RECT frame{0,0,LONG(W*scale),LONG(H*scale)};AdjustWindowRect(&frame,style,FALSE);
  int width=frame.right-frame.left,height=frame.bottom-frame.top;
- ui=CreateWindowExW(0,CLASS,L"Living Worlds   /   1.2.3   /   Kollektion 02",style,(work.left+work.right-width)/2,(work.top+work.bottom-height)/2,width,height,nullptr,nullptr,hi,nullptr);
+ ui=CreateWindowExW(0,CLASS,L"Living Worlds   /   1.3.0   /   Kollektionen 02 + 03",style,(work.left+work.right-width)/2,(work.top+work.bottom-height)/2,width,height,nullptr,nullptr,hi,nullptr);
  if(!ui)return 3;
  addTray();WTSRegisterSessionNotification(ui,NOTIFY_FOR_THIS_SESSION);
  auto power=RegisterPowerSettingNotification(ui,&GUID_CONSOLE_DISPLAY_STATE,DEVICE_NOTIFY_WINDOW_HANDLE);

@@ -1,16 +1,26 @@
 # Living Worlds
 
-**[Kostenlosen Player für Windows und Linux herunterladen](https://github.com/vaterklein/living-worlds/releases/latest/download/LivingWorlds_Free.zip)** · [Alle Releases und Prüfsummen](https://github.com/vaterklein/living-worlds/releases/latest)
+Animierte Desktop-Hintergründe für einen oder zwei Monitore. Der kostenlose Open-Source-Player enthält die Aurora-Demo. Die Oberfläche ist deutsch. Kein Konto erforderlich.
 
 ![Aurora – kostenlose Demo](Demo/Cover.jpg)
 
-ZIP vollständig entpacken und [START.txt](START.txt) lesen. Für Windows die EXE mit dem danebenliegenden Ordner Demo verwenden. Für Zorin OS die DEB und für openSUSE die RPM auswählen. Die Software ist unsigniert. Bitte keine Schutzfunktionen abschalten.
+## 1.3.0 RC2 · Kollektionen 02 und 03
 
-**Free download** · [Windows 11, Zorin OS and openSUSE](https://github.com/vaterklein/living-worlds/releases/latest/download/LivingWorlds_Free.zip). Extract the complete ZIP and see [START.txt](START.txt) for English instructions. The interface is German. The Aurora demo is included. No account or purchase required.
+**Öffentliche Testversion / Public test build.** Die vollständige Desktop-Prüfung steht noch aus. Bitte die Demo vor dem Einsatz ausprobieren. Alle Pakete sind unsigniert. Sicherheitsfunktionen eingeschaltet lassen.
 
-Kostenloser lokaler Desktop-Player für animierte Hintergründe. Windows 11 x64 1.2.3 und Linux 1.2.0 für Zorin OS 18.2 Core mit GNOME 46 sowie openSUSE Tumbleweed mit Plasma 6 unter Wayland. Die Oberfläche ist deutsch. Die Aurora-Demo funktioniert ohne Konto und ohne Kauf.
+| Zielsystem | Download | Erste Schritte |
+| --- | --- | --- |
+| Windows 11 x64 | [Windows ZIP](https://github.com/vaterklein/living-worlds/raw/refs/heads/main/Downloads/LivingWorlds-Windows-1.3.0-RC2.zip) | Komplett entpacken. Living Worlds.exe und Demo zusammen lassen. |
+| Zorin OS 18.2 Core · GNOME 46 | [Zorin DEB](https://github.com/vaterklein/living-worlds/raw/refs/heads/main/Downloads/LW-Zorin-GNOME46.deb) | Wayland und freigegebene GNOME-Erweiterungen erforderlich. |
+| openSUSE Tumbleweed · Plasma 6 | [openSUSE RPM](https://github.com/vaterklein/living-worlds/raw/refs/heads/main/Downloads/LW-openSUSE-Plasma6.rpm) | Wayland, Qt Multimedia mit VP9 und OpenGL erforderlich. |
 
-Die beiden Implementierungen verwenden dieselben Profilnamen. Wähle die Motivdatei für dein Betriebssystem. Der Import akzeptiert die zehn im Katalog hinterlegten Motivpakete der zweiten Kollektion. Die Kataloge enthalten Namen, Dateigrößen und Prüfsummen. Das Projekt ist kein allgemeiner Videoplayer. Die separaten Kaufmotive sind nicht Teil dieses Repositorys. Sie sind zum Bauen und Testen der Aurora-Demo nicht erforderlich.
+[Anleitung / Instructions](START.txt) · [SHA-256](SHA256.txt) · [Quellcode / Source](https://github.com/vaterklein/living-worlds/archive/refs/heads/main.zip) · [Bisherige Releases](https://github.com/vaterklein/living-worlds/releases)
+
+Version 1.3.0 ergänzt die neuen Motivkataloge. Das Plasma-Paket 1.3.0-2 unterscheidet beim Einzelmonitor zwischen Vollbild auf dem aktiven Bildschirm und auf dem Nachbarbildschirm. Version 1.2.x kann Kollektion 03 nicht importieren.
+
+**English** · Select your platform above. These unsigned test builds include Aurora. Extract the Windows ZIP completely or install the matching Linux package and sign out and back in. Read START.txt before importing a scene. Desktop validation is ongoing.
+
+Die beiden Implementierungen verwenden dieselben Profilnamen. Wähle die Motivdatei für dein Betriebssystem. Der Import akzeptiert die 20 Pakete der Kollektionen 02 und 03. Die Kataloge enthalten Namen, Dateigrößen und Prüfsummen. Das Projekt ist kein allgemeiner Videoplayer. Die separaten Kaufmotive sind nicht Teil dieses Repositorys. Sie sind zum Bauen und Testen der Aurora-Demo nicht erforderlich.
 
 ## Lizenz
 
@@ -47,4 +57,4 @@ Die Anwendung verwendet unter Windows Media Foundation und Explorer einschließl
 
 ## English
 
-Free local wallpaper player with a German interface and the free Aurora demo. No purchase is required. Code and demo are licensed under GPL-2.0-or-later. Paid Collection 02 artwork is separate. Only catalogued scenes in the platform-specific format are supported. Build commands above require MinGW-w64 POSIX for Windows or dpkg-deb and rpmbuild for Linux. See START.txt for installation, limitations and removal.
+Free local wallpaper player with a German interface and the free Aurora demo. No purchase is required. Code and demo are licensed under GPL-2.0-or-later. Paid Collections 02 + 03 artwork is separate. Only catalogued scenes in the platform-specific format are supported. Build commands above require MinGW-w64 POSIX for Windows or dpkg-deb and rpmbuild for Linux. See START.txt for installation, limitations and removal.
